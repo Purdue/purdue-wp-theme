@@ -18,8 +18,14 @@ function admin_styles() {
     $cssFileURI = get_template_directory_uri() . '/build/css/' . basename($cssFilePath[0]);
     wp_enqueue_style( 'admin-styles', $cssFileURI );
 }
+
 add_action('admin_enqueue_scripts', 'admin_scripts');
 add_action('admin_enqueue_scripts', 'admin_styles');
+
+if ( is_admin() ) {
+    add_action('enqueue_block_assets', 'admin_styles');
+}
+
 
 //fontawesome
 function fontawesome() {
